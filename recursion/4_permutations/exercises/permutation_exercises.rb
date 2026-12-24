@@ -13,4 +13,14 @@ def permutations(array)
   #
   # NOTE: the tests do not check for ordering, so a return of `[[1, 2], [2, 1]]`
   # will be treated the same as `[[2, 1], [1, 2]]`
+  return [[]] if array.length == 0
+  return [array] if array.length == 1
+  out = []
+  array.each do |elem|
+    tails = permutations(array - [elem])
+    tails.each do |tail|
+      out.append(tail.unshift(elem))
+    end
+  end
+  out
 end
