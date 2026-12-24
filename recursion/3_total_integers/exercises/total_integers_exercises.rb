@@ -7,4 +7,8 @@ def total_integers(array)
   # NOTE: you may notice that `Array#flatten` would make quick work of this,
   # but you should implement this method without using it. The tests will check
   # to make sure `#flatten` isn't used.
+  unless array.is_a?(Array)
+    return array.is_a?(Integer) ? 1 : 0
+  end
+  return array.sum { |element| total_integers(element) }
 end
